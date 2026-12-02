@@ -4,10 +4,7 @@ export type Utilisateur = {
   prenom: string;
   nom: string;
   photoProfil?: string | null;
-  dateNaissance?: string | null;
-  lieuNaissance?: string | null;
   poste?: string | null;
-  cin?: string | null;
   accroche?: string | null;
   atouts?: string | null;
 };

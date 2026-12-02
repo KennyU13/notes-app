@@ -18,7 +18,7 @@ const totalNotes = async (params?: Record<string, unknown>) => {
 export const statistiquesService = {
   globales: async (): Promise<StatistiquesGlobales> => {
     const [notes, favoris, archivees, epinglees, corbeille, categories] = await Promise.all([
-      totalNotes(),
+      totalNotes({ archivees: false }),
       totalNotes({ favoris: true }),
       totalNotes({ archivees: true }),
       totalNotes({ epinglees: true }),

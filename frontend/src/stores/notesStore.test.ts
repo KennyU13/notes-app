@@ -3,9 +3,7 @@ import { notesService } from '../services/notes';
 import { useNotesStore } from './notesStore';
 
 vi.mock('react-hot-toast', () => ({
-  default: {
-    success: vi.fn()
-  }
+  default: Object.assign(vi.fn(), { success: vi.fn(), dismiss: vi.fn() })
 }));
 
 vi.mock('../services/notes', () => ({

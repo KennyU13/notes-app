@@ -4,10 +4,7 @@ export type ProfilPayload = {
   email: string;
   prenom: string;
   nom: string;
-  dateNaissance?: string | null;
-  lieuNaissance?: string | null;
   poste?: string | null;
-  cin?: string | null;
   accroche?: string | null;
   atouts?: string | null;
 };

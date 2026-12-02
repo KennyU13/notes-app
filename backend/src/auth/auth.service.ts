@@ -92,7 +92,7 @@ export class AuthService {
       { expiresIn: (this.config.get<string>('JWT_REFRESH_EXPIRATION') ?? '7d') as StringValue }
     );
     await this.prisma.utilisateur.update({ where: { id: utilisateur.id }, data: { refreshToken: await bcrypt.hash(refreshToken, 12) } });
-    const { motDePasse: _motDePasse, refreshToken: _refresh, ...profil } = utilisateur;
+    const { motDePasse: _motDePasse, refreshToken: _refresh, dateNaissance: _dateNaissance, lieuNaissance: _lieuNaissance, cin: _cin, ...profil } = utilisateur;
     return { utilisateur: profil, accessToken, refreshToken };
   }
 

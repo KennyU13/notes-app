@@ -24,13 +24,13 @@ const stockageUi = () => (typeof localStorage === 'undefined' ? stockageMemoire(
 export const useUiStore = create<EtatUi>()(
   persist(
     (set) => ({
-      theme: 'dark',
+      theme: 'light',
       vue: 'grille',
       sidebarOuverte: false,
       basculerTheme: () => set((s) => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
       definirVue: (vue) => set({ vue }),
       basculerSidebar: () => set((s) => ({ sidebarOuverte: !s.sidebarOuverte }))
     }),
-    { name: 'notes-ui', storage: createJSONStorage(stockageUi) }
+    { name: 'notes-ui-stitch', storage: createJSONStorage(stockageUi) }
   )
 );

@@ -24,7 +24,7 @@ services:
       JWT_SECRET: secret-local-a-remplacer
       JWT_EXPIRATION: 15m
       JWT_REFRESH_EXPIRATION: 7d
-      SEED_DEMO_DATA: "true"
+      SEED_DEMO_DATA: "false"
       PORT: 3000
       FRONTEND_URL: http://localhost:2000
     ports:

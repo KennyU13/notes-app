@@ -23,71 +23,23 @@ Compte demo cree en local :
 - Email : `demo@notes.local`
 - Mot de passe : `password123`
 
-## Donnees de test
+## Données de test
 
-Profil utilisateur exemple :
+Le compte `demo@notes.local` (`password123`) reçoit les données de démonstration techniques au démarrage local.
 
-- Prenom : `Kenny`
-- Nom : `Testeur`
-- Email : `demo@notes.local`
-- Date de naissance : `1995-04-13`
-- Lieu de naissance : `Antananarivo`
-- Poste : `Developpeur backend`
-- CIN : `101011234567`
-- Accroche : `Developpeur backend rigoureux et oriente solution, je concois des API fiables, securisees et maintenables.`
-- Mes atouts : `Rigueur, autonomie, curiosite technique, resolution de probleme, qualite du code et esprit d'equipe.`
+Pour ajouter à un compte existant un jeu fictif de 18 notes professionnelles sur le marketing culinaire :
 
-Categories exemple :
+```bash
+docker compose exec -T -e SEED_TEST_USER_EMAIL=adresse@exemple.com backend npm run db:seed:user
+```
 
-- `Travail` - couleur `#6366f1` - icone `Briefcase`
-- `Apprentissage` - couleur `#06b6d4` - icone `Book`
-- `Personnel` - couleur `#22c55e` - icone `Heart`
+Le script crée cinq catégories (`Marketing`, `Clients`, `Contenu`, `Recettes`, `Organisation`), des tags et un brief joint. Il inclut 16 notes actives, une archive et une note dans la corbeille. Il remplace uniquement les anciens titres du jeu de test technique, conserve le profil du compte et ne crée pas de doublons s'il est relancé.
 
-Exemples de notes :
+Les noms de marque, les budgets et les objectifs de campagne sont fictifs. Ils servent à tester des cas d'utilisation réalistes.
 
-1. `Preparation API Notes`
-   - Categorie : `Travail`
-   - Tags : `nestjs`, `prisma`, `api`
-   - Couleur : `#6366f1`
-   - Contenu : `Verifier les endpoints auth, notes, categories et tags. Controler les erreurs en francais et le format JSON standardise.`
+## Export
 
-2. `Plan de revision TypeScript`
-   - Categorie : `Apprentissage`
-   - Tags : `typescript`, `react`, `tests`
-   - Couleur : `#06b6d4`
-   - Contenu : `Revoir les types generiques, les hooks React, Zustand, les DTOs et les tests Playwright pour consolider le projet.`
-
-3. `Idees personnelles`
-   - Categorie : `Personnel`
-   - Tags : `objectifs`, `organisation`
-   - Couleur : `#22c55e`
-   - Contenu : `Noter les objectifs de la semaine, classer les priorites et epingler les notes importantes pour les retrouver rapidement.`
-
-Notes projet recentes ajoutees au seed :
-
-1. `Finaliser la gestion des exceptions`
-   - Categorie : `Travail`
-   - Tags : `backend`, `exceptions`, `auth`
-   - Couleur : `#6366f1`
-   - Contenu : `Verifier que les erreurs de connexion, inscription, validation et base de donnees retournent un format JSON clair avec message en francais.`
-
-2. `Tester le parcours Playwright`
-   - Categorie : `Apprentissage`
-   - Tags : `tests`, `playwright`, `qualite`
-   - Couleur : `#06b6d4`
-   - Contenu : `Executer le scenario complet : inscription, connexion, creation de categorie, note, edition, corbeille, profil et capture demo.`
-
-3. `Organiser les ports Docker`
-   - Categorie : `Travail`
-   - Tags : `docker`, `configuration`
-   - Couleur : `#22c55e`
-   - Contenu : `Garder Notes App sur le port 2000 pour eviter les conflits avec le portfolio et conserver le backend sur 3001.`
-
-4. `Preparer les donnees de demonstration`
-   - Categorie : `Personnel`
-   - Tags : `demo`, `readme`, `presentation`
-   - Couleur : `#f59e0b`
-   - Contenu : `Ajouter un profil complet, des categories, des tags et plusieurs notes recentes afin de presenter le projet dans le README.`
+Depuis **Toutes les notes**, ouvrez **Exporter** pour voir le nombre de notes, choisir le format et vérifier le nom du fichier avant le téléchargement. Le PDF comprend un sommaire paginé et regroupe les notes par catégorie ; Markdown fournit un texte modifiable et JSON des données structurées. L'export comprend toutes les notes hors corbeille, y compris les archives, même si des filtres sont actifs à l'écran. Les pièces jointes sont listées par nom ; leurs fichiers ne sont pas intégrés à ces exports.
 
 Services disponibles :
 
@@ -107,7 +59,7 @@ Fonctionnalites principales :
 - Export des notes en JSON, Markdown ou PDF.
 - Securite renforcee : Helmet, refresh token hashe, limitation des tentatives de connexion et logs d'audit.
 - Tableau de bord avec statistiques, notes recentes et repartition par categorie.
-- Profil modifiable avec photo, email, naissance, poste, CIN, accroche et atouts.
+- Profil modifiable avec photo, email, nom, activité professionnelle, accroche et atouts.
 
 ## Tests
 
@@ -170,7 +122,3 @@ docker compose exec -e SEED_DEMO_DATA=true backend npm run db:seed
 ```
 
 `db:setup` execute les migrations puis le seed. En production, gardez `SEED_DEMO_DATA` absent ou a `false`.
-
-## Etat initial verifie
-
-Le dossier etait vide avant generation et aucun depot Git n'etait initialise.

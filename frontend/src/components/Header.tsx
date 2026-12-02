@@ -1,27 +1,24 @@
-import { IconLayoutSidebarLeftExpand, IconLogout, IconMoonStars, IconSun } from '@tabler/icons-react';
+import { IconLayoutSidebarLeftExpand, IconLogout, IconMoonStars, IconNotebook, IconSun } from '@tabler/icons-react';
+import { useNavigate } from 'react-router-dom';
 import { SearchBar } from './SearchBar';
 import { useAuthStore } from '../stores/authStore';
 import { useUiStore } from '../stores/uiStore';
 
 export function Header() {
-  const utilisateur = useAuthStore((s) => s.utilisateur);
-  const deconnexion = useAuthStore((s) => s.deconnexion);
+  const navigate = useNavigate();
+  const user = useAuthStore((s) => s.utilisateur);
+  const logout = useAuthStore((s) => s.deconnexion);
   const theme = useUiStore((s) => s.theme);
-  const basculerTheme = useUiStore((s) => s.basculerTheme);
-  const basculerSidebar = useUiStore((s) => s.basculerSidebar);
-
-  return (
-    <header className="sticky top-0 z-30 flex flex-wrap items-center gap-3 bg-black/10 p-3 backdrop-blur-xl sm:p-4">
-      <button className="rounded-2xl bg-white/10 p-3 lg:hidden" onClick={basculerSidebar}><IconLayoutSidebarLeftExpand /></button>
-      <div className="order-3 w-full sm:order-none sm:min-w-64 sm:flex-1"><SearchBar /></div>
-      <button title="Theme" onClick={basculerTheme} className="rounded-2xl bg-white/10 p-3">{theme === 'dark' ? <IconMoonStars /> : <IconSun />}</button>
-      <div className="hidden items-center gap-3 rounded-2xl bg-white/10 px-3 py-2 sm:flex">
-        <div className="grid h-9 w-9 overflow-hidden rounded-full bg-cyan-400/40 font-bold">
-          {utilisateur?.photoProfil ? <img src={utilisateur.photoProfil} alt="Profil" className="h-full w-full object-cover" /> : <span className="grid place-items-center">{utilisateur?.prenom?.[0]}</span>}
-        </div>
-        <span className="text-sm text-white/80">{utilisateur?.prenom}</span>
-      </div>
-      <button title="Deconnexion" onClick={() => void deconnexion()} className="rounded-2xl bg-white/10 p-3"><IconLogout /></button>
-    </header>
-  );
+  const toggleTheme = useUiStore((s) => s.basculerTheme);
+  const toggleSidebar = useUiStore((s) => s.basculerSidebar);
+  return <header className="app-header">
+    <div className="mobile-brand"><span className="app-brand-mark"><IconNotebook size={18} /></span><span>Notes App</span></div>
+    <button className="icon-button tablet-sidebar-toggle" aria-label="Ouvrir le menu" onClick={toggleSidebar}><IconLayoutSidebarLeftExpand size={21} /></button>
+    <SearchBar />
+    <div className="header-utilities">
+      <button className="icon-button" aria-label={theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'} onClick={toggleTheme}>{theme === 'dark' ? <IconSun size={19} /> : <IconMoonStars size={19} />}</button>
+      <button className="icon-button" title="Profil" aria-label="Ouvrir le profil" onClick={() => navigate('/profil')}>{user?.photoProfil ? <img src={user.photoProfil} alt="" className="h-7 w-7 rounded-full object-cover" /> : <span className="font-semibold">{user?.prenom?.[0] || 'P'}</span>}</button>
+      <button className="icon-button" aria-label="Se déconnecter" onClick={() => void logout()}><IconLogout size={18} /></button>
+    </div>
+  </header>;
 }

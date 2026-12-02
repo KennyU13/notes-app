@@ -1,12 +1,8 @@
 import { Icon } from '@tabler/icons-react';
 
-export function StatsCard({ titre, valeur, Icone, description }: { titre: string; valeur: number; Icone: Icon; description?: string }) {
-  return (
-    <div className="min-h-36 min-w-0 rounded-3xl bg-glass p-5 shadow-glass sm:p-6">
-      <Icone className="mb-4 text-cyan-200" />
-      <p className="truncate text-sm text-white/65">{titre}</p>
-      <p className="mt-2 text-3xl font-bold sm:text-4xl">{valeur}</p>
-      {description && <p className="mt-2 text-xs leading-5 text-white/55">{description}</p>}
-    </div>
-  );
+export function StatsCard({ titre, valeur, Icone, className = '' }: { titre: string; valeur: number; Icone: Icon; className?: string }) {
+  return <div className={`stats-card ${className}`}>
+    <div className="stats-card-top"><span>{titre}</span><Icone size={19} stroke={1.8} aria-hidden="true" /></div>
+    <p className="stats-card-number">{valeur}</p>
+  </div>;
 }

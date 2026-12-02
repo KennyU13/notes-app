@@ -108,7 +108,7 @@ export function CategorieDetailPage() {
         </div>
       )}
 
-      <ConfirmDialog ouvert={!!aSupprimer} titre="Supprimer cette note ?" onAnnuler={() => setASupprimer(null)} onConfirmer={() => void confirmerSuppression()} />
+      <ConfirmDialog ouvert={!!aSupprimer} titre="Mettre cette note dans la corbeille ?" description="Vous pourrez la restaurer depuis la corbeille." confirmation="Mettre à la corbeille" onAnnuler={() => setASupprimer(null)} onConfirmer={() => void confirmerSuppression()} />
     </div>
   );
 }

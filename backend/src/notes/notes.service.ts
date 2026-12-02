@@ -5,6 +5,7 @@ import { mkdir, unlink, writeFile } from 'fs/promises';
 import { join } from 'path';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreerNoteDto, ModifierNoteDto, RechercherNotesDto } from './dto/note.dto';
+import { genererJson, genererMarkdown, genererPdf } from './notes-export';
 
 const inclusionNote = {
   categorie: true,
@@ -141,9 +142,10 @@ export class NotesService {
       include: inclusionNote,
       orderBy: [{ estEpinglee: 'desc' }, { updatedAt: 'desc' }]
     });
-    if (format === 'json') return { contenu: JSON.stringify(notes, null, 2), typeMime: 'application/json', nomFichier: 'notes.json' };
-    if (format === 'markdown') return { contenu: this.genererMarkdown(notes), typeMime: 'text/markdown; charset=utf-8', nomFichier: 'notes.md' };
-    return { contenu: this.genererPdfSimple(this.genererMarkdown(notes)), typeMime: 'application/pdf', nomFichier: 'notes.pdf' };
+    const suffixe = new Date().toISOString().slice(0, 10);
+    if (format === 'json') return { contenu: genererJson(notes), typeMime: 'application/json; charset=utf-8', nomFichier: `notes-app-export-${suffixe}.json` };
+    if (format === 'markdown') return { contenu: genererMarkdown(notes), typeMime: 'text/markdown; charset=utf-8', nomFichier: `notes-app-export-${suffixe}.md` };
+    return { contenu: await genererPdf(notes), typeMime: 'application/pdf', nomFichier: `notes-app-export-${suffixe}.pdf` };
   }
 
   private async verifierCategorie(utilisateurId: string, categorieId?: string | null) {
@@ -170,36 +172,4 @@ export class NotesService {
     await unlink(chemin).catch(() => undefined);
   }
 
-  private genererMarkdown(notes: Prisma.NoteGetPayload<{ include: typeof inclusionNote }>[]) {
-    return notes
-      .map((note) => {
-        const tags = note.tags.map(({ tag }) => `#${tag.nom}`).join(' ');
-        const pieces = note.piecesJointes.map((piece) => `- ${piece.nomOriginal}`).join('\n');
-        return [`# ${note.titre}`, '', note.contenu, '', `Categorie: ${note.categorie?.nom ?? 'Sans categorie'}`, `Tags: ${tags || 'Aucun'}`, pieces ? `Pieces jointes:\n${pieces}` : '', ''].join('\n');
-      })
-      .join('\n---\n\n');
-  }
-
-  private genererPdfSimple(texte: string) {
-    const lignes = texte.replace(/[()\\]/g, '').split('\n').slice(0, 120);
-    const contenu = ['BT', '/F1 12 Tf', '50 790 Td', ...lignes.map((ligne, index) => `${index === 0 ? '' : '0 -16 Td'}(${ligne.slice(0, 95)}) Tj`), 'ET'].join('\n');
-    const objets = [
-      '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
-      '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
-      '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj',
-      '4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj',
-      `5 0 obj << /Length ${Buffer.byteLength(contenu)} >> stream\n${contenu}\nendstream endobj`
-    ];
-    let pdf = '%PDF-1.4\n';
-    const offsets = [0];
-    for (const objet of objets) {
-      offsets.push(Buffer.byteLength(pdf));
-      pdf += `${objet}\n`;
-    }
-    const xref = Buffer.byteLength(pdf);
-    pdf += `xref\n0 ${objets.length + 1}\n0000000000 65535 f \n`;
-    pdf += offsets.slice(1).map((offset) => `${offset.toString().padStart(10, '0')} 00000 n \n`).join('');
-    pdf += `trailer << /Size ${objets.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
-    return Buffer.from(pdf, 'utf-8');
-  }
 }

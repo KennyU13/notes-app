@@ -14,6 +14,7 @@ backend/prisma/seed.js
 backend/prisma/seed.d.ts
 backend/prisma/seed.js.map
 backend/uploads/
+backend/tmp/
 
 # Environnement
 .env

@@ -1,34 +1,26 @@
-import { NavLink, Outlet } from 'react-router-dom';
+import { IconDots, IconHome, IconNote, IconPlus, IconSearch } from '@tabler/icons-react';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Sidebar } from './Sidebar';
-import { IconCategory, IconHome, IconNote, IconPlus, IconUser } from '@tabler/icons-react';
+import { useUiStore } from '../stores/uiStore';
 
-const navigationMobile = [
-  { to: '/', label: 'Tableau', Icone: IconHome },
-  { to: '/notes', label: 'Notes', Icone: IconNote },
-  { to: '/notes/nouvelle', label: 'Ajouter', Icone: IconPlus },
-  { to: '/categories', label: 'Categories', Icone: IconCategory },
-  { to: '/profil', label: 'Profil', Icone: IconUser }
+const mobile = [
+  { to: '/', label: 'Accueil', Icon: IconHome },
+  { to: '/notes', label: 'Notes', Icon: IconNote },
+  { to: '/notes/nouvelle', label: 'Ajouter', Icon: IconPlus },
 ];
-
 export function Layout() {
-  return (
-    <div className="min-h-screen lg:flex">
-      <Sidebar />
-      <main className="min-w-0 flex-1 pb-20">
-        <Header />
-        <div className="mx-auto w-full max-w-7xl px-3 py-4 sm:px-4 lg:px-6">
-          <Outlet />
-        </div>
-      </main>
-      <nav className="fixed inset-x-3 bottom-3 z-30 grid grid-cols-5 rounded-[24px] border border-white/15 bg-black/35 p-2 shadow-glass backdrop-blur-xl lg:hidden">
-        {navigationMobile.map(({ to, label, Icone }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => `flex flex-col items-center gap-1 rounded-2xl px-2 py-2 text-[11px] ${isActive ? 'bg-white/18 text-white' : 'text-white/60'}`}>
-            <Icone size={18} />
-            <span className="max-w-full truncate">{label}</span>
-          </NavLink>
-        ))}
-      </nav>
-    </div>
-  );
+  const location = useLocation();
+  const toggle = useUiStore((s) => s.basculerSidebar);
+  const editing = location.pathname === '/notes/nouvelle' || /^\/notes\/[^/]+$/.test(location.pathname) && !['favorites','archivees','corbeille'].includes(location.pathname.split('/')[2]);
+  const notesScreen = location.pathname === '/notes' || ['/notes/favorites', '/notes/archivees', '/notes/corbeille'].includes(location.pathname);
+  return <div className={`app-shell ${editing ? 'editing' : ''} ${notesScreen ? 'notes-screen' : ''}`}>
+    <Sidebar />
+    <main className="app-main"><Header /><div className="app-content"><Outlet /></div></main>
+    <nav aria-label="Navigation mobile" className="mobile-nav">
+      {mobile.map(({ to, label, Icon }) => <NavLink key={to} end={to === '/' || to === '/notes'} to={to} className={({isActive}) => isActive ? 'active' : ''}><Icon size={20} /><span>{label}</span></NavLink>)}
+      <button type="button" aria-label="Rechercher" onClick={() => window.dispatchEvent(new Event('open-notes-search'))}><IconSearch size={20} /><span>Recherche</span></button>
+      <button type="button" onClick={toggle}><IconDots size={20} /><span>Plus</span></button>
+    </nav>
+  </div>;
 }
