@@ -88,8 +88,7 @@ Le depot contient un fichier `render.yaml` pour deployer l'application avec Rend
 
 - `notes-app-db` : base PostgreSQL.
 - `notes-app-api` : backend NestJS avec Prisma.
-- `notes-app-frontend-kennyu13` : frontend React/Vite statique gere par le Blueprint.
-- `notes-app` : site statique cree separement pour l'adresse publique courte.
+- `notes-app-frontend` : frontend React/Vite statique.
 
 Depuis Render :
 
@@ -100,10 +99,9 @@ Depuis Render :
 
 URLs prevues :
 
-- Frontend principal : `https://notes-app.onrender.com`
-- Frontend du Blueprint : `https://notes-app-frontend-kennyu13.onrender.com`
-- API : `https://notes-app-api-o6oe.onrender.com`
-- Swagger : `https://notes-app-api-o6oe.onrender.com/documentation`
+- Frontend : `https://notes-app-frontend.onrender.com`
+- API : `https://notes-app-api.onrender.com`
+- Swagger : `https://notes-app-api.onrender.com/documentation`
 
 Si Render vous demande de changer un nom de service deja pris, mettez aussi a jour `FRONTEND_URL` cote API et `VITE_API_URL` cote frontend.
 
