@@ -12,9 +12,9 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const config = app.get(ConfigService);
 
-  const frontendUrl = config.get<string>('FRONTEND_URL');
+  const frontendUrls = (config.get<string>('FRONTEND_URL') ?? '').split(',').map((url) => url.trim()).filter(Boolean);
   const corsOrigins = ['http://localhost:2000', 'http://127.0.0.1:2000', 'http://localhost:5173', 'http://127.0.0.1:5173'];
-  if (frontendUrl && !corsOrigins.includes(frontendUrl)) corsOrigins.push(frontendUrl);
+  for (const url of frontendUrls) if (!corsOrigins.includes(url)) corsOrigins.push(url);
 
   app.enableCors({
     origin: corsOrigins,

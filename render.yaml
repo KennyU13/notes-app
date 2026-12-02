@@ -21,7 +21,7 @@ services:
       - key: JWT_REFRESH_EXPIRATION
         value: 7d
       - key: FRONTEND_URL
-        value: https://notes-app-frontend-kennyu13.onrender.com
+        value: https://notes-app-frontend-kennyu13.onrender.com,https://notes-app.onrender.com
 
   - type: web
     name: notes-app-frontend-kennyu13
