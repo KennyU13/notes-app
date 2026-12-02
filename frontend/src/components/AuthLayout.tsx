@@ -27,7 +27,7 @@ export function AuthLayout({ inscription = false }: { inscription?: boolean }) {
     if (inscription) return;
     const intervalle = window.setInterval(() => {
       if (enCours !== 'login') viderConnexion({ email: '', motDePasse: '' });
-    }, 7000);
+    }, 30000);
     return () => window.clearInterval(intervalle);
   }, [inscription, enCours, viderConnexion]);
 

@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('connexion : les champs se vident après sept secondes', async ({ page }) => {
+test('connexion : les champs se vident après trente secondes', async ({ page }) => {
   await page.goto('/connexion');
   const formulaire = page.getByRole('form', { name: 'Connexion' });
   await formulaire.getByLabel('Adresse e-mail').fill('camille@example.fr');
   await formulaire.getByLabel('Mot de passe', { exact: true }).fill('motdepasse123');
-  await expect(formulaire.getByLabel('Adresse e-mail')).toBeEmpty({ timeout: 9000 });
+  await expect(formulaire.getByLabel('Adresse e-mail')).toBeEmpty({ timeout: 33000 });
   await expect(formulaire.getByLabel('Mot de passe', { exact: true })).toBeEmpty();
 });
 
