@@ -8,7 +8,7 @@ Application de gestion de notes personnelles en monorepo :
 
 ## Aperçu de l'application
 
-![Vue Toutes les notes de Notes App](docs/captures/demo-notes-app-light-notes.png)
+![Vue Toutes les notes de Notes App](docs/captures/notes-app-toutes-les-notes-2026.png)
 
 ## Demarrage rapide
 
