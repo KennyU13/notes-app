@@ -6,9 +6,9 @@ Application de gestion de notes personnelles en monorepo :
 - `frontend/` : React 18, Vite, TypeScript, Tailwind CSS, Zustand.
 - `docker-compose.yml` : environnement local complet.
 
-## Capture demo
+## Aperçu de l'application
 
-![Capture demo Notes App en theme clair](docs/captures/demo-notes-app-light-notes.png)
+![Vue Toutes les notes de Notes App](docs/captures/demo-notes-app-light-notes.png)
 
 ## Demarrage rapide
 
